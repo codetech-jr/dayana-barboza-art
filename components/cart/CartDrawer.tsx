@@ -604,6 +604,51 @@ export function CartDrawer({ isOpen, onClose, dict, locale }: CartDrawerProps) {
                         : `🌎 International ($${intlRate.toFixed(2)})`}
                     </button>
                   </div>
+
+                  {/* Dynamic Shipping Savings Hint */}
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="rounded-xl bg-dba-cream/70 border border-dba-rule/60 px-3 py-1.5 text-[11px] font-body text-dba-ink leading-snug"
+                  >
+                    {shippingZone === 'us' ? (
+                      totalItems < 3 ? (
+                        locale === 'es' ? (
+                          `💡 Suma ${
+                            3 - totalItems === 1
+                              ? '1 franela más'
+                              : `hasta ${3 - totalItems} franelas más`
+                          } y sigue pagando los mismos $5.50 de envío.`
+                        ) : (
+                          `💡 Add ${
+                            3 - totalItems === 1
+                              ? '1 more tee'
+                              : `up to ${3 - totalItems} more tees`
+                          } and keep the same $5.50 shipping rate.`
+                        )
+                      ) : totalItems === 3 ? (
+                        locale === 'es' ? (
+                          '✨ ¡Máximo ahorro! Llevas 3 piezas al costo de envío de 1 ($5.50 USD).'
+                        ) : (
+                          "✨ Maximum savings! You're getting 3 tees for the shipping cost of 1 ($5.50 USD)."
+                        )
+                      ) : locale === 'es' ? (
+                        '✨ Tarifa plana por volumen activa ($6.50 USD sin importar cuántas más sumes).'
+                      ) : (
+                        '✨ Volume flat rate unlocked ($6.50 USD no matter how many more you add).'
+                      )
+                    ) : totalItems === 1 ? (
+                      locale === 'es' ? (
+                        '💡 Desde 2 franelas pagas tarifa plana internacional de $35 USD sin importar cuántas más agregues.'
+                      ) : (
+                        '💡 Order 2+ tees for a flat $35 USD international rate with no extra shipping per added shirt.'
+                      )
+                    ) : locale === 'es' ? (
+                      '✨ Tarifa plana internacional activa ($35 USD sin costo extra por pieza adicional).'
+                    ) : (
+                      '✨ Flat international rate active ($35 USD with no extra shipping per additional shirt).'
+                    )}
+                  </div>
                 </div>
 
                 {/* Price Breakdown */}

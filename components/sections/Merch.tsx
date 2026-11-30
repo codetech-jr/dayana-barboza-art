@@ -79,6 +79,15 @@ export function Merch({ dict, locale }: MerchProps) {
             </span>
             <span>{collectionBadgeText}</span>
           </div>
+
+          {/* Subtle Smart Shipping Incentive Banner */}
+          <div className="rounded-2xl bg-dba-cream/80 border border-dba-rule/70 px-4 py-2.5 max-w-2xl mx-auto mt-4 text-center">
+            <p className="font-body text-xs sm:text-sm text-dba-ink leading-relaxed">
+              {isEs
+                ? '✨ Envío inteligente: en EE. UU. llevas de 1 a 3 franelas por los mismos $5.50 USD (la 2da y 3ra no pagan envío extra · 4+ por $6.50). Internacional: $25 (1 pza) · $35 tarifa plana (2+).'
+                : '✨ Smart shipping: U.S. orders pay the same $5.50 USD for 1–3 tees (2nd & 3rd ship free · 4+ flat $6.50). International: $25 (1 pc) · $35 flat rate (2+).'}
+            </p>
+          </div>
         </div>
 
         {/* ── 2. Real Boutique Grid (11 T-Shirt Showcase) ── */}
