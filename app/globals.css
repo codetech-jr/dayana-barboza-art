@@ -104,7 +104,13 @@ body {
   will-change: transform;
 }
 
-.animate-ticker:hover {
+.animate-ticker-slow {
+  animation: ticker 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-ticker:hover,
+.animate-ticker-slow:hover {
   animation-play-state: paused;
 }
 

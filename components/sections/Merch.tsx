@@ -40,6 +40,12 @@ export function Merch({ dict, locale }: MerchProps) {
     ? 'Todas nuestras piezas son confeccionadas en algodón pesado de alto gramaje con arte textil de autor. Si requieres asesoría personalizada de calce o una edición especial, contáctanos directamente.'
     : 'All of our garments are tailored in heavyweight premium cotton featuring signature textile art. If you need bespoke fit advice or a custom commission, contact us directly.';
 
+  const shippingTickerMessage = isEs
+    ? '✨ Envío inteligente en EE. UU.: lleva de 1 a 3 franelas por los mismos $5.50 USD (la 2da y 3ra no pagan envío extra)   •   4 o más franelas en EE. UU.: $6.50 USD   •   Internacional: $25 USD (1 pza) · $35 USD tarifa plana (2+)'
+    : '✨ Smart U.S. Shipping: order 1–3 tees for the same $5.50 USD (2nd & 3rd ship free)   •   4+ U.S. tees: $6.50 USD flat   •   International: $25 USD (1 pc) · $35 USD flat rate (2+)';
+
+  const repeatedTickerText = `${shippingTickerMessage}     ✦     `.repeat(3);
+
   return (
     <section id="merch" className="bg-dba-white pt-4 lg:pt-6 pb-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,19 +85,31 @@ export function Merch({ dict, locale }: MerchProps) {
             </span>
             <span>{collectionBadgeText}</span>
           </div>
-
-          {/* Subtle Smart Shipping Incentive Banner */}
-          <div className="rounded-2xl bg-dba-cream/80 border border-dba-rule/70 px-4 py-2.5 max-w-2xl mx-auto mt-4 text-center">
-            <p className="font-body text-xs sm:text-sm text-dba-ink leading-relaxed">
-              {isEs
-                ? '✨ Envío inteligente: en EE. UU. llevas de 1 a 3 franelas por los mismos $5.50 USD (la 2da y 3ra no pagan envío extra · 4+ por $6.50). Internacional: $25 (1 pza) · $35 tarifa plana (2+).'
-                : '✨ Smart shipping: U.S. orders pay the same $5.50 USD for 1–3 tees (2nd & 3rd ship free · 4+ flat $6.50). International: $25 (1 pc) · $35 flat rate (2+).'}
-            </p>
-          </div>
         </div>
+      </div>
 
+      {/* ── Full-Width Solid Smart Shipping Announcement Strip (Readable Slow Marquee) ── */}
+      <div
+        className="mt-8 sm:mt-10 w-full bg-dba-accent text-dba-white py-2.5 sm:py-3 overflow-hidden select-none shadow-xs"
+        role="region"
+        aria-label={isEs ? 'Tarifas de envío inteligente' : 'Smart shipping rates'}
+      >
+        <div className="flex w-max animate-ticker-slow items-center">
+          <span className="font-body text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap px-4">
+            {repeatedTickerText}
+          </span>
+          <span
+            className="font-body text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap px-4"
+            aria-hidden="true"
+          >
+            {repeatedTickerText}
+          </span>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ── 2. Real Boutique Grid (11 T-Shirt Showcase) ── */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
           {TSHIRTS_CATALOG.map((product) => (
             <TShirtCard
               key={product.id}
