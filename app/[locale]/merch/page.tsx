@@ -61,9 +61,7 @@ export default async function MerchPage({
 
   return (
     <main className="min-h-dvh pt-28 md:pt-36 lg:pt-40">
-      <ScrollReveal threshold={0}>
-        <Merch dict={dict} locale={locale} />
-      </ScrollReveal>
+      <Merch dict={dict} locale={locale} />
       <ScrollReveal>
         <FooterContact dict={dict} locale={locale} />
       </ScrollReveal>

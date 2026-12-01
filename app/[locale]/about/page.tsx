@@ -60,9 +60,7 @@ export default async function AboutPage({
 
   return (
     <main className="bg-dba-cream min-h-dvh pt-28 md:pt-36 lg:pt-40">
-      <ScrollReveal threshold={0}>
-        <About dict={dict} locale={locale} />
-      </ScrollReveal>
+      <About dict={dict} locale={locale} />
       <ScrollReveal>
         <FooterContact dict={dict} locale={locale} />
       </ScrollReveal>
