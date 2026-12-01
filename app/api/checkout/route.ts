@@ -189,6 +189,13 @@ export async function POST(request: Request) {
     const totalQuantity = lineItems.reduce((sum, item) => sum + item.quantity, 0);
     const shippingAmountCents = calculateShippingCents(shippingZone, totalQuantity);
 
+    const orderSummary = lineItems
+      .map(
+        (item) =>
+          `${item.product.name[typedLocale] || item.product.name.es} (${item.size}) x${item.quantity}`
+      )
+      .join(', ');
+
     const origin = request.headers.get('origin');
     const siteUrl =
       origin || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
@@ -212,7 +219,16 @@ export async function POST(request: Request) {
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      customer_creation: 'always',
       line_items: stripeLineItems,
+      payment_intent_data: {
+        description: orderSummary.slice(0, 450),
+        metadata: {
+          order_items: orderSummary.slice(0, 450),
+          shipping_zone: shippingZone,
+          total_items: String(totalQuantity),
+        },
+      },
       phone_number_collection: {
         enabled: true,
       },
