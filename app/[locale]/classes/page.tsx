@@ -65,9 +65,7 @@ export default async function ClassesPage({
 
   return (
     <main className="bg-dba-cream min-h-dvh pt-28 md:pt-36 lg:pt-40">
-      <ScrollReveal threshold={0}>
-        <PaintingClassesExperience locale={locale as Locale} />
-      </ScrollReveal>
+      <PaintingClassesExperience locale={locale as Locale} />
       <ScrollReveal>
         <FooterContact dict={dict} locale={locale as Locale} />
       </ScrollReveal>
