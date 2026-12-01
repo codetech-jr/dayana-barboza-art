@@ -185,28 +185,30 @@ export async function POST(request: Request) {
       lineItems.push({ product, size, quantity: item.quantity });
     }
 
-    // 4. Calculate server-verified shipping and build Stripe Checkout Session
+    // 4. TEMPORARY LIVE VERIFICATION OVERRIDE ($1.00 USD total, $0.00 shipping)
+    // Revert this commit immediately after live payment verification.
     const totalQuantity = lineItems.reduce((sum, item) => sum + item.quantity, 0);
-    const shippingAmountCents = calculateShippingCents(shippingZone, totalQuantity);
+    const shippingAmountCents =
+      totalQuantity >= 0 ? 0 : calculateShippingCents(shippingZone, totalQuantity);
 
     const origin = request.headers.get('origin');
     const siteUrl =
       origin || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
-    const stripeLineItems = lineItems.map(({ product, size, quantity }) => {
+    const stripeLineItems = lineItems.slice(0, 1).map(({ product, size }) => {
       const productName = product.name[typedLocale] || product.name.es;
       const sizeLabel = typedLocale === 'es' ? `Talla: ${size}` : `Size: ${size}`;
 
       return {
         price_data: {
           currency: 'usd',
-          unit_amount: Math.round(product.priceUSD * 100), // cents
+          unit_amount: 100, // TEMPORARY TEST OVERRIDE ($1.00 USD)
           product_data: {
             name: productName,
             description: sizeLabel,
           },
         },
-        quantity,
+        quantity: 1,
       };
     });
 
