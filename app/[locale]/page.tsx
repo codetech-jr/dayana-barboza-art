@@ -29,6 +29,7 @@ export async function generateMetadata({
       languages: {
         es: '/es',
         en: '/en',
+        'x-default': '/es',
       },
     },
   };

@@ -10,12 +10,20 @@ import { LOCALES, DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n/config';
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get('host') ?? '';
+  const isVercelApp = host.endsWith('.vercel.app');
 
   const pathnameHasLocale = LOCALES.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`,
   );
 
-  if (pathnameHasLocale) return NextResponse.next();
+  if (pathnameHasLocale) {
+    const response = NextResponse.next();
+    if (isVercelApp) {
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    }
+    return response;
+  }
 
   // Detect preferred locale from Accept-Language header
   const acceptLanguage = request.headers.get('Accept-Language') ?? '';
@@ -25,9 +33,19 @@ export function proxy(request: NextRequest) {
     : DEFAULT_LOCALE;
 
   const redirectUrl = request.nextUrl.clone();
-  redirectUrl.pathname = `/${detectedLocale}${pathname}`;
+  redirectUrl.pathname = pathname === '/' ? `/${detectedLocale}` : `/${detectedLocale}${pathname}`;
 
-  return NextResponse.redirect(redirectUrl);
+  const response = NextResponse.redirect(redirectUrl, {
+    status: 308,
+    headers: {
+      'Cache-Control': 'private, no-store, max-age=0',
+      Vary: 'Accept-Language',
+    },
+  });
+  if (isVercelApp) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  return response;
 }
 
 export const config = {
